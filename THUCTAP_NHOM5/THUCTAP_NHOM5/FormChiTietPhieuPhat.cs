@@ -11,27 +11,21 @@ namespace THUCTAP_NHOM5
         {
             InitializeComponent();
         }
-
         string Nguon = @"Data Source=DESKTOP-Q39RSO5\TIEU;Initial Catalog=ChuongTrinh;Integrated Security=True";
         string Lenh = "";
         SqlConnection KetNoi;
         SqlCommand ThucHien;
         SqlDataReader Doc;
-
         int ID_SPM;
         int ID_MaSach;
         int hanTraValue; 
-
         private void FormChiTietPhieuPhat_Load(object sender, EventArgs e)
         {
             cbCTPM.DropDownStyle = ComboBoxStyle.DropDownList;
             cbMaSach.DropDownStyle = ComboBoxStyle.DropDownList;
             cbHanTra.DropDownStyle = ComboBoxStyle.DropDownList;
-
             KetNoi = new SqlConnection(Nguon);
             KetNoi.Open();
-
-            // Truy vấn Số Phiếu Mượn
             Lenh = @"SELECT SoPhieuMuon FROM MuonSach";
             ThucHien = new SqlCommand(Lenh, KetNoi);
             Doc = ThucHien.ExecuteReader();
@@ -40,8 +34,6 @@ namespace THUCTAP_NHOM5
                 cbCTPM.Items.Add(Doc[0].ToString());
             }
             Doc.Close();
-
-            // Truy vấn Tên Sách
             Lenh = @"SELECT TenSach FROM QuyenSach";
             ThucHien = new SqlCommand(Lenh, KetNoi);
             Doc = ThucHien.ExecuteReader();
@@ -50,33 +42,16 @@ namespace THUCTAP_NHOM5
                 cbMaSach.Items.Add(Doc[0].ToString());
             }
             Doc.Close();
-
-            // Truy vấn Hạn Trả
-            Lenh = @"SELECT HanTra FROM MuonSach";
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-            Doc = ThucHien.ExecuteReader();
-            while (Doc.Read())
-            {
-                cbHanTra.Items.Add(Doc[0].ToString());
-            }
-            Doc.Close();
-
-            KetNoi.Close();
-
             HienThi(); // Gọi hàm hiển thị dữ liệu
         }
-
         void HienThi()
         {
             dataGridViewPM.Rows.Clear();
             dataGridViewPM.Columns.Clear();
-
             dataGridViewPM.Columns.Add("MaChiTietPhieuMuon", "Mã CT Phiếu Mượn");
             dataGridViewPM.Columns.Add("SoPhieuMuon", "Số Phiếu Mượn");
-            dataGridViewPM.Columns.Add("MaSach", "Mã Sách");
-            dataGridViewPM.Columns.Add("HanTra", "Hạn Trả");
             dataGridViewPM.Columns.Add("TenSach", "Tên Sách");
-
+            dataGridViewPM.Columns.Add("HanTra", "Hạn Trả");
             KetNoi = new SqlConnection(Nguon);
             Lenh = @"
                 SELECT ChiTietPhieuMuon.MaChiTietPhieuMuon, ChiTietPhieuMuon.SoPhieuMuon, ChiTietPhieuMuon.MaSach, ChiTietPhieuMuon.HanTra,
@@ -93,7 +68,7 @@ namespace THUCTAP_NHOM5
                 Doc = ThucHien.ExecuteReader();
                 while (Doc.Read())
                 {
-                    dataGridViewPM.Rows.Add(Doc[0], Doc[1], Doc[2], Doc[3], Doc[4], Doc[5], Doc[6]);
+                    dataGridViewPM.Rows.Add(Doc[0], Doc[1], Doc["TenSach"], Doc[3]);
                 }
                 Doc.Close();
             }
@@ -106,15 +81,12 @@ namespace THUCTAP_NHOM5
                 KetNoi.Close();
             }
         }
-
         private void cbCTPM_SelectedIndexChanged(object sender, EventArgs e)
         {
     string Lenh = @"SELECT HanTra FROM MuonSach WHERE SoPhieuMuon = @SoPhieuMuon";
-
     KetNoi = new SqlConnection(Nguon);
     SqlCommand ThucHien = new SqlCommand(Lenh, KetNoi);
     ThucHien.Parameters.Add("@SoPhieuMuon", SqlDbType.NVarChar).Value = cbCTPM.Text;
-
     try
     {
         KetNoi.Open();
@@ -142,41 +114,31 @@ namespace THUCTAP_NHOM5
         KetNoi.Close();
     }
         }
-
         private void cbMaSach_SelectedIndexChanged(object sender, EventArgs e)
         {
             string Lenh = @"SELECT MaSach
                 FROM QuyenSach
                 WHERE TenSach = @Ten";
-
             KetNoi = new SqlConnection(Nguon);
             SqlCommand ThucHien = new SqlCommand(Lenh, KetNoi);
             ThucHien.Parameters.Add("@Ten", SqlDbType.NVarChar).Value = cbMaSach.Text;
-
             KetNoi.Open();
             SqlDataReader Doc = ThucHien.ExecuteReader();
             if (Doc.Read())
             {
                 label6.Text = "ID Mã Sách: " + Doc[0].ToString();
-
-                // Nếu MaSach là kiểu int trong CSDL
                 ID_MaSach = Convert.ToInt32(Doc[0]);
             }
             Doc.Close();
             KetNoi.Close();
-
         }
-
         private void button1_Click(object sender, EventArgs e)
         {
-            // Kiểm tra dữ liệu đầu vào
             if (cbCTPM.SelectedIndex == -1 || cbMaSach.SelectedIndex == -1 || cbHanTra.SelectedIndex == -1)
             {
                 MessageBox.Show("Vui lòng chọn đầy đủ thông tin trước khi thêm.");
                 return;
             }
-
-            // Gán giá trị từ ComboBox
             try
             {
                 ID_SPM = Convert.ToInt32(cbCTPM.Text);
@@ -186,52 +148,132 @@ namespace THUCTAP_NHOM5
                 MessageBox.Show("Số phiếu mượn không hợp lệ.");
                 return;
             }
-
             if (string.IsNullOrWhiteSpace(cbHanTra.Text))
             {
                 MessageBox.Show("Hạn trả không hợp lệ hoặc chưa được chọn.");
                 return;
             }
-
-
             try
             {
                 KetNoi = new SqlConnection(Nguon);
                 KetNoi.Open();
-
-                // Kiểm tra SoPhieuMuon có tồn tại
                 string checkQuery = "SELECT COUNT(*) FROM MuonSach WHERE SoPhieuMuon = @ID";
                 SqlCommand checkCmd = new SqlCommand(checkQuery, KetNoi);
                 checkCmd.Parameters.Add("@ID", SqlDbType.Int).Value = ID_SPM;
-
                 int exists = (int)checkCmd.ExecuteScalar();
                 if (exists == 0)
                 {
                     MessageBox.Show("Số phiếu mượn không tồn tại. Không thể thêm chi tiết.");
                     return;
                 }
-
-                // Thêm dữ liệu
                 Lenh = @"INSERT INTO ChiTietPhieuMuon (SoPhieuMuon, MaSach, HanTra)
                  VALUES (@SoPhieuMuon, @MaSach, @HanTra)";
                 SqlCommand ThucHien = new SqlCommand(Lenh, KetNoi);
                 ThucHien.Parameters.Add("@SoPhieuMuon", SqlDbType.Int).Value = ID_SPM;
                 ThucHien.Parameters.Add("@MaSach", SqlDbType.Int).Value = ID_MaSach;
                 ThucHien.Parameters.Add("@HanTra", SqlDbType.NVarChar).Value = cbHanTra.Text;
-
                 int rowsAffected = ThucHien.ExecuteNonQuery();
                 if (rowsAffected > 0)
                 {
                     MessageBox.Show("Thêm chi tiết phiếu mượn thành công!");
                 }
                 else
-                {
-                    MessageBox.Show("Không có dữ liệu nào được thêm.");
-                }
+                {   MessageBox.Show("Không có dữ liệu nào được thêm."); }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi thêm chi tiết phiếu mượn: " + ex.Message);
+            }
+            finally
+            { KetNoi.Close();  HienThi();}
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewPM.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn một dòng để cập nhật.");
+                return;
+            }
+
+            int maChiTietPhieuMuon = Convert.ToInt32(dataGridViewPM.CurrentRow.Cells[0].Value);
+
+            KetNoi = new SqlConnection(Nguon);
+            Lenh = @"UPDATE ChiTietPhieuMuon
+             SET SoPhieuMuon = @SoPhieuMuon, MaSach = @MaSach, HanTra = @HanTra
+             WHERE MaChiTietPhieuMuon = @MaChiTietPhieuMuon";
+
+            ThucHien = new SqlCommand(Lenh, KetNoi);
+            ThucHien.Parameters.AddWithValue("@SoPhieuMuon", Convert.ToInt32(cbCTPM.Text));
+            ThucHien.Parameters.AddWithValue("@MaSach", ID_MaSach);
+            ThucHien.Parameters.AddWithValue("@HanTra", cbHanTra.Text);
+            ThucHien.Parameters.AddWithValue("@MaChiTietPhieuMuon", maChiTietPhieuMuon);
+
+            try
+            {
+                KetNoi.Open();
+                int rowsAffected = ThucHien.ExecuteNonQuery();
+                if (rowsAffected > 0)
+                {
+                    MessageBox.Show("Cập nhật chi tiết phiếu mượn thành công!");
+                }
+                else
+                {
+                    MessageBox.Show("Không có dữ liệu nào được cập nhật.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi cập nhật chi tiết phiếu mượn: " + ex.Message);
+            }
+            finally
+            {
+                KetNoi.Close();
+                HienThi();
+            }
+        }
+        private void dataGridViewPM_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dataGridViewPM.Rows[e.RowIndex].Cells[0].Value != null)
+            {
+                cbCTPM.Text = dataGridViewPM.CurrentRow.Cells[1].Value.ToString();
+                cbMaSach.Text = dataGridViewPM.CurrentRow.Cells[2].Value.ToString();
+                cbHanTra.Text = dataGridViewPM.CurrentRow.Cells[3].Value.ToString();
+            }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewPM.CurrentRow == null || dataGridViewPM.CurrentRow.Cells[0].Value == null)
+            {
+                MessageBox.Show("Vui lòng chọn một chi tiết phiếu mượn để xóa.");
+                return;
+            }
+
+            int maChiTietPhieuMuon = Convert.ToInt32(dataGridViewPM.CurrentRow.Cells[0].Value);
+
+            KetNoi = new SqlConnection(Nguon);
+            Lenh = @"DELETE FROM ChiTietPhieuMuon
+             WHERE MaChiTietPhieuMuon = @MaChiTietPhieuMuon";
+
+            ThucHien = new SqlCommand(Lenh, KetNoi);
+            ThucHien.Parameters.AddWithValue("@MaChiTietPhieuMuon", maChiTietPhieuMuon);
+
+            try
+            {
+                KetNoi.Open();
+                int rowsAffected = ThucHien.ExecuteNonQuery();
+                if (rowsAffected > 0)
+                {
+                    MessageBox.Show("Xóa chi tiết phiếu mượn thành công!");
+                }
+                else
+                {
+                    MessageBox.Show("Không có dữ liệu nào được xóa.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi xóa chi tiết phiếu mượn: " + ex.Message);
             }
             finally
             {
@@ -240,15 +282,13 @@ namespace THUCTAP_NHOM5
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button4_Click(object sender, EventArgs e)
         {
-
+            DialogResult result = MessageBox.Show("Bạn có chắc muốn thoát?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                this.Close();
+            }
         }
-
-        private void dataGridViewPM_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
     }
 }

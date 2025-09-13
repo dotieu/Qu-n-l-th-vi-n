@@ -107,7 +107,7 @@ namespace THUCTAP_NHOM5
 
         private void trảSáchToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormTraSach TS = new FormTraSach();
+            cbtrasach TS = new cbtrasach();
             TS.MdiParent = this;
             TS.WindowState = FormWindowState.Maximized;
             TS.Show();

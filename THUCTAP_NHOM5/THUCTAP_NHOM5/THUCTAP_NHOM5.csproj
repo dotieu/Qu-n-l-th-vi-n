@@ -125,7 +125,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="THUCTAP_NHOM5DataSet.cs">
       <DependentUpon>THUCTAP_NHOM5DataSet.xsd</DependentUpon>
-      <SubType>Component</SubType>
     </Compile>
     <Compile Include="THUCTAP_NHOM5DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -221,6 +220,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\tải xuống.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sticker-facebook.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

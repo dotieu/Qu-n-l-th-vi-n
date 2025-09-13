@@ -306,6 +306,7 @@
             this.dataGridViewMS.Location = new System.Drawing.Point(3, 333);
             this.dataGridViewMS.Name = "dataGridViewMS";
             this.dataGridViewMS.ReadOnly = true;
+            this.dataGridViewMS.RowHeadersWidth = 51;
             this.dataGridViewMS.RowTemplate.Height = 24;
             this.dataGridViewMS.Size = new System.Drawing.Size(1090, 379);
             this.dataGridViewMS.TabIndex = 12;
@@ -316,49 +317,54 @@
             // 
             this.SoPhieuMuon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SoPhieuMuon.HeaderText = "Số Phiếu Mượn";
+            this.SoPhieuMuon.MinimumWidth = 6;
             this.SoPhieuMuon.Name = "SoPhieuMuon";
             this.SoPhieuMuon.ReadOnly = true;
-            this.SoPhieuMuon.Width = 118;
+            this.SoPhieuMuon.Width = 122;
             // 
             // MaDG
             // 
             this.MaDG.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaDG.HeaderText = "Mã ĐG";
+            this.MaDG.MinimumWidth = 6;
             this.MaDG.Name = "MaDG";
             this.MaDG.ReadOnly = true;
-            this.MaDG.Width = 71;
+            this.MaDG.Width = 75;
             // 
             // MaNV
             // 
             this.MaNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaNV.HeaderText = "Mã NV";
+            this.MaNV.MinimumWidth = 6;
             this.MaNV.Name = "MaNV";
             this.MaNV.ReadOnly = true;
-            this.MaNV.Width = 52;
+            this.MaNV.Width = 56;
             // 
             // NgayMuon
             // 
             this.NgayMuon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NgayMuon.HeaderText = "Ngày Mượn";
+            this.NgayMuon.MinimumWidth = 6;
             this.NgayMuon.Name = "NgayMuon";
             this.NgayMuon.ReadOnly = true;
-            this.NgayMuon.Width = 96;
             // 
             // HanTra
             // 
             this.HanTra.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.HanTra.HeaderText = "Hạn Trả";
+            this.HanTra.MinimumWidth = 6;
             this.HanTra.Name = "HanTra";
             this.HanTra.ReadOnly = true;
-            this.HanTra.Width = 59;
+            this.HanTra.Width = 63;
             // 
             // TrangThai
             // 
             this.TrangThai.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TrangThai.HeaderText = "Trạng Thái";
+            this.TrangThai.MinimumWidth = 6;
             this.TrangThai.Name = "TrangThai";
             this.TrangThai.ReadOnly = true;
-            this.TrangThai.Width = 95;
+            this.TrangThai.Width = 99;
             // 
             // label7
             // 

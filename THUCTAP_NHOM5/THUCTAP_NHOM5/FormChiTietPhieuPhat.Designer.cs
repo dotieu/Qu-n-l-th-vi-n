@@ -189,6 +189,7 @@
             this.button3.TabIndex = 2;
             this.button3.Text = "Xoá";
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // button4
             // 
@@ -200,6 +201,7 @@
             this.button4.TabIndex = 3;
             this.button4.Text = "Thoát";
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // cbCTPM
             // 
@@ -259,6 +261,7 @@
             this.dataGridViewPM.Location = new System.Drawing.Point(3, 243);
             this.dataGridViewPM.Name = "dataGridViewPM";
             this.dataGridViewPM.ReadOnly = true;
+            this.dataGridViewPM.RowHeadersWidth = 51;
             this.dataGridViewPM.RowTemplate.Height = 24;
             this.dataGridViewPM.Size = new System.Drawing.Size(904, 346);
             this.dataGridViewPM.TabIndex = 10;
@@ -268,33 +271,37 @@
             // 
             this.MaPhieuPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaPhieuPhat.HeaderText = "Mã Phiếu Phạt";
+            this.MaPhieuPhat.MinimumWidth = 6;
             this.MaPhieuPhat.Name = "MaPhieuPhat";
             this.MaPhieuPhat.ReadOnly = true;
-            this.MaPhieuPhat.Width = 205;
+            this.MaPhieuPhat.Width = 209;
             // 
             // SoPhieuPhat
             // 
             this.SoPhieuPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SoPhieuPhat.HeaderText = "Số Phiếu Mượn";
+            this.SoPhieuPhat.MinimumWidth = 6;
             this.SoPhieuPhat.Name = "SoPhieuPhat";
             this.SoPhieuPhat.ReadOnly = true;
-            this.SoPhieuPhat.Width = 217;
+            this.SoPhieuPhat.Width = 221;
             // 
             // MaSach
             // 
             this.MaSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaSach.HeaderText = "Tên Sách";
+            this.MaSach.MinimumWidth = 6;
             this.MaSach.Name = "MaSach";
             this.MaSach.ReadOnly = true;
-            this.MaSach.Width = 143;
+            this.MaSach.Width = 147;
             // 
             // HanTra
             // 
             this.HanTra.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.HanTra.HeaderText = "Hạn Trả";
+            this.HanTra.MinimumWidth = 6;
             this.HanTra.Name = "HanTra";
             this.HanTra.ReadOnly = true;
-            this.HanTra.Width = 127;
+            this.HanTra.Width = 131;
             // 
             // FormChiTietPhieuPhat
             // 
@@ -303,7 +310,7 @@
             this.ClientSize = new System.Drawing.Size(910, 592);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "FormChiTietPhieuPhat";
-            this.Text = "FormChiTietPhieuPhat";
+            this.Text = "FormChiTietPhieuMuon";
             this.Load += new System.EventHandler(this.FormChiTietPhieuPhat_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();

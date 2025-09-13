@@ -61,7 +61,7 @@ namespace THUCTAP_NHOM5
                                  WHERE MaLoaiSach = @MaLoaiSach";
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@MaLoaiSach", dataGridViewLS.CurrentRow.Cells[0].Value.ToString());
-                cmd.Parameters.AddWithValue("@TenLoaiSach", txtTenLoaiSach.Text);
+                cmd.Parameters.AddWithValue("@TenLoaiSach", txtTenLoaiSach.Text);//Parameters.AddWithValue(...): thêm một tham số vào câu lệnh SQL.
                 cmd.Parameters.AddWithValue("@ViTriKe", txtViTriKe.Text);
                 cmd.Parameters.AddWithValue("@NgayTao", txtNgayTao.Text);
                 cmd.Parameters.AddWithValue("@TrangThai", txtTrangThai.Text);
@@ -104,5 +104,12 @@ namespace THUCTAP_NHOM5
                 txtTrangThai.Text = dataGridViewLS.CurrentRow.Cells[4].Value.ToString();
             }
         }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+       
     }
 }

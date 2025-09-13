@@ -1,6 +1,6 @@
 ﻿namespace THUCTAP_NHOM5
 {
-    partial class FormTraSach
+    partial class cbtrasach
     {
         /// <summary>
         /// Required designer variable.
@@ -43,17 +43,17 @@
             this.cbMaNV = new System.Windows.Forms.ComboBox();
             this.txtNgayTra = new System.Windows.Forms.TextBox();
             this.txtSoPhieuMuon = new System.Windows.Forms.TextBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.dataGridViewTS = new System.Windows.Forms.DataGridView();
             this.MaTraSach = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MaSach = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MaNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayTra = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SoPhieuMuon = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewTS)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -73,7 +73,7 @@
             this.tableLayoutPanel1.Controls.Add(this.cbMaNV, 2, 2);
             this.tableLayoutPanel1.Controls.Add(this.txtNgayTra, 2, 3);
             this.tableLayoutPanel1.Controls.Add(this.txtSoPhieuMuon, 2, 4);
-            this.tableLayoutPanel1.Controls.Add(this.dataGridView1, 0, 6);
+            this.tableLayoutPanel1.Controls.Add(this.dataGridViewTS, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.label6, 3, 1);
             this.tableLayoutPanel1.Controls.Add(this.label7, 3, 2);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -166,7 +166,7 @@
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 39F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(555, 39);
             this.tableLayoutPanel2.TabIndex = 5;
             // 
@@ -180,6 +180,7 @@
             this.Them.TabIndex = 0;
             this.Them.Text = "Thêm";
             this.Them.UseVisualStyleBackColor = true;
+            this.Them.Click += new System.EventHandler(this.Them_Click);
             // 
             // Sua
             // 
@@ -217,22 +218,26 @@
             // cbMaSach
             // 
             this.cbMaSach.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cbMaSach.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbMaSach.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbMaSach.FormattingEnabled = true;
             this.cbMaSach.Location = new System.Drawing.Point(282, 63);
             this.cbMaSach.Name = "cbMaSach";
             this.cbMaSach.Size = new System.Drawing.Size(555, 39);
             this.cbMaSach.TabIndex = 6;
+            this.cbMaSach.SelectedIndexChanged += new System.EventHandler(this.cbMaSach_SelectedIndexChanged);
             // 
             // cbMaNV
             // 
             this.cbMaNV.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cbMaNV.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbMaNV.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbMaNV.FormattingEnabled = true;
             this.cbMaNV.Location = new System.Drawing.Point(282, 108);
             this.cbMaNV.Name = "cbMaNV";
             this.cbMaNV.Size = new System.Drawing.Size(555, 39);
             this.cbMaNV.TabIndex = 7;
+            this.cbMaNV.SelectedIndexChanged += new System.EventHandler(this.cbMaNV_SelectedIndexChanged);
             // 
             // txtNgayTra
             // 
@@ -252,25 +257,71 @@
             this.txtSoPhieuMuon.Size = new System.Drawing.Size(555, 39);
             this.txtSoPhieuMuon.TabIndex = 9;
             // 
-            // dataGridView1
+            // dataGridViewTS
             // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTS.AllowUserToAddRows = false;
+            this.dataGridViewTS.AllowUserToDeleteRows = false;
+            this.dataGridViewTS.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewTS.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.MaTraSach,
             this.MaSach,
             this.MaNV,
             this.NgayTra,
             this.SoPhieuMuon});
-            this.tableLayoutPanel1.SetColumnSpan(this.dataGridView1, 4);
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(3, 288);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(929, 347);
-            this.dataGridView1.TabIndex = 10;
+            this.tableLayoutPanel1.SetColumnSpan(this.dataGridViewTS, 4);
+            this.dataGridViewTS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridViewTS.Location = new System.Drawing.Point(3, 288);
+            this.dataGridViewTS.Name = "dataGridViewTS";
+            this.dataGridViewTS.ReadOnly = true;
+            this.dataGridViewTS.RowHeadersWidth = 51;
+            this.dataGridViewTS.RowTemplate.Height = 24;
+            this.dataGridViewTS.Size = new System.Drawing.Size(929, 347);
+            this.dataGridViewTS.TabIndex = 10;
+            // 
+            // MaTraSach
+            // 
+            this.MaTraSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.MaTraSach.HeaderText = "Mã Trả Sách";
+            this.MaTraSach.MinimumWidth = 6;
+            this.MaTraSach.Name = "MaTraSach";
+            this.MaTraSach.ReadOnly = true;
+            this.MaTraSach.Width = 109;
+            // 
+            // MaSach
+            // 
+            this.MaSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.MaSach.HeaderText = "Mã Sách";
+            this.MaSach.MinimumWidth = 6;
+            this.MaSach.Name = "MaSach";
+            this.MaSach.ReadOnly = true;
+            this.MaSach.Width = 85;
+            // 
+            // MaNV
+            // 
+            this.MaNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.MaNV.HeaderText = "Mã NV";
+            this.MaNV.MinimumWidth = 6;
+            this.MaNV.Name = "MaNV";
+            this.MaNV.ReadOnly = true;
+            this.MaNV.Width = 56;
+            // 
+            // NgayTra
+            // 
+            this.NgayTra.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.NgayTra.HeaderText = "Ngày Trả";
+            this.NgayTra.MinimumWidth = 6;
+            this.NgayTra.Name = "NgayTra";
+            this.NgayTra.ReadOnly = true;
+            this.NgayTra.Width = 89;
+            // 
+            // SoPhieuMuon
+            // 
+            this.SoPhieuMuon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.SoPhieuMuon.HeaderText = "Số Phiếu Mượn";
+            this.SoPhieuMuon.MinimumWidth = 6;
+            this.SoPhieuMuon.Name = "SoPhieuMuon";
+            this.SoPhieuMuon.ReadOnly = true;
+            this.SoPhieuMuon.Width = 122;
             // 
             // label6
             // 
@@ -296,59 +347,19 @@
             this.label7.Text = "label7";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // MaTraSach
-            // 
-            this.MaTraSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.MaTraSach.HeaderText = "Mã Trả Sách";
-            this.MaTraSach.Name = "MaTraSach";
-            this.MaTraSach.ReadOnly = true;
-            this.MaTraSach.Width = 114;
-            // 
-            // MaSach
-            // 
-            this.MaSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.MaSach.HeaderText = "Mã Sách";
-            this.MaSach.Name = "MaSach";
-            this.MaSach.ReadOnly = true;
-            this.MaSach.Width = 88;
-            // 
-            // MaNV
-            // 
-            this.MaNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.MaNV.HeaderText = "Mã NV";
-            this.MaNV.Name = "MaNV";
-            this.MaNV.ReadOnly = true;
-            this.MaNV.Width = 75;
-            // 
-            // NgayTra
-            // 
-            this.NgayTra.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.NgayTra.HeaderText = "Ngày Trả";
-            this.NgayTra.Name = "NgayTra";
-            this.NgayTra.ReadOnly = true;
-            this.NgayTra.Width = 92;
-            // 
-            // SoPhieuMuon
-            // 
-            this.SoPhieuMuon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.SoPhieuMuon.HeaderText = "Số Phiếu Mượn";
-            this.SoPhieuMuon.Name = "SoPhieuMuon";
-            this.SoPhieuMuon.ReadOnly = true;
-            this.SoPhieuMuon.Width = 118;
-            // 
-            // FormTraSach
+            // cbtrasach
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(935, 638);
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Name = "FormTraSach";
+            this.Name = "cbtrasach";
             this.Text = "FormTraSach";
             this.Load += new System.EventHandler(this.FormTraSach_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewTS)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -370,7 +381,7 @@
         private System.Windows.Forms.ComboBox cbMaNV;
         private System.Windows.Forms.TextBox txtNgayTra;
         private System.Windows.Forms.TextBox txtSoPhieuMuon;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dataGridViewTS;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaTraSach;

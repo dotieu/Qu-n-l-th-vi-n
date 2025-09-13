@@ -45,7 +45,7 @@ namespace THUCTAP_NHOM5
             Doc.Close();
 
             KetNoi.Close();
-             HienThi(); // Nếu muốn hiển thị ngay khi load form, bỏ comment
+             HienThi(); // Nếu muốn hiển thị ngay khi load form
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
