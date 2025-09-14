@@ -2,7 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-
+using Excel = Microsoft.Office.Interop.Excel; // Thêm thư viện Excel Interop
 namespace THUCTAP_NHOM5
 {
     public partial class FormMuonSach : Form
@@ -86,9 +86,10 @@ namespace THUCTAP_NHOM5
 
         void HienThi()
         {
+            // xoá du lieu cu
             dataGridViewMS.Rows.Clear();
             dataGridViewMS.Columns.Clear();
-
+            //tao lai cac cot thu cong
             dataGridViewMS.Columns.Add("SoPhieuMuon", "Số Phiếu Mượn");
             dataGridViewMS.Columns.Add("MaDG", "Mã Độc Giả");
             dataGridViewMS.Columns.Add("MaNV", "Mã Nhân Viên");
@@ -114,9 +115,8 @@ namespace THUCTAP_NHOM5
                 Doc = ThucHien.ExecuteReader();
                 while (Doc.Read())
                 {
-                    dataGridViewMS.Rows.Add(
-                        Doc[0], Doc[1], Doc[2], Doc[3], Doc[4], Doc[5], Doc[6], Doc[7]
-                    );
+                    dataGridViewMS.Rows.Add( Doc[0], Doc[1], Doc[2], Doc[3], Doc[4], Doc[5], Doc[6], Doc[7]  );
+                    //them 1 hang
                 }
                 Doc.Close();
             }
@@ -160,13 +160,10 @@ namespace THUCTAP_NHOM5
                 txtHanTra.Text = dataGridViewMS.Rows[e.RowIndex].Cells[4].Value.ToString();
                 txtTrangThai.Text = dataGridViewMS.Rows[e.RowIndex].Cells[5].Value.ToString();
             }
-
             HienThi();
         }
-
         private void textBox1_TextChanged(object sender, EventArgs e) { }
         private void textBox2_TextChanged(object sender, EventArgs e) { }
-
         private void Sua_Click(object sender, EventArgs e)
         {
             KetNoi = new SqlConnection(Nguon);
@@ -256,6 +253,11 @@ namespace THUCTAP_NHOM5
             {
                 this.Close();
             }
+        }
+
+        private void xuatexcel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -55,6 +55,7 @@
             this.SoDienThoaiNXB = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.EmailNXB = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ThongTinKhac = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.xuatexcel = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNXB)).BeginInit();
@@ -82,6 +83,7 @@
             this.tableLayoutPanel1.Controls.Add(this.txtThongTinKhac, 2, 6);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 2, 7);
             this.tableLayoutPanel1.Controls.Add(this.dataGridViewNXB, 0, 8);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 7);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
@@ -319,6 +321,7 @@
             this.dataGridViewNXB.Location = new System.Drawing.Point(3, 388);
             this.dataGridViewNXB.Name = "dataGridViewNXB";
             this.dataGridViewNXB.ReadOnly = true;
+            this.dataGridViewNXB.RowHeadersWidth = 51;
             this.dataGridViewNXB.RowTemplate.Height = 24;
             this.dataGridViewNXB.Size = new System.Drawing.Size(1001, 154);
             this.dataGridViewNXB.TabIndex = 16;
@@ -328,57 +331,76 @@
             // 
             this.MaNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaNXB.HeaderText = "Mã NXB";
+            this.MaNXB.MinimumWidth = 6;
             this.MaNXB.Name = "MaNXB";
             this.MaNXB.ReadOnly = true;
-            this.MaNXB.Width = 114;
+            this.MaNXB.Width = 118;
             // 
             // TenNXB
             // 
             this.TenNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TenNXB.HeaderText = "Tên";
+            this.TenNXB.MinimumWidth = 6;
             this.TenNXB.Name = "TenNXB";
             this.TenNXB.ReadOnly = true;
-            this.TenNXB.Width = 74;
+            this.TenNXB.Width = 78;
             // 
             // DiaChiNXB
             // 
             this.DiaChiNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.DiaChiNXB.HeaderText = "Địa Chỉ";
+            this.DiaChiNXB.MinimumWidth = 6;
             this.DiaChiNXB.Name = "DiaChiNXB";
             this.DiaChiNXB.ReadOnly = true;
-            this.DiaChiNXB.Width = 71;
+            this.DiaChiNXB.Width = 75;
             // 
             // WebSiteNXB
             // 
             this.WebSiteNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.WebSiteNXB.HeaderText = "WebSite";
+            this.WebSiteNXB.MinimumWidth = 6;
             this.WebSiteNXB.Name = "WebSiteNXB";
             this.WebSiteNXB.ReadOnly = true;
-            this.WebSiteNXB.Width = 117;
+            this.WebSiteNXB.Width = 121;
             // 
             // SoDienThoaiNXB
             // 
             this.SoDienThoaiNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SoDienThoaiNXB.HeaderText = "Số Điện Thoại";
+            this.SoDienThoaiNXB.MinimumWidth = 6;
             this.SoDienThoaiNXB.Name = "SoDienThoaiNXB";
             this.SoDienThoaiNXB.ReadOnly = true;
-            this.SoDienThoaiNXB.Width = 159;
+            this.SoDienThoaiNXB.Width = 163;
             // 
             // EmailNXB
             // 
             this.EmailNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.EmailNXB.HeaderText = "Email";
+            this.EmailNXB.MinimumWidth = 6;
             this.EmailNXB.Name = "EmailNXB";
             this.EmailNXB.ReadOnly = true;
-            this.EmailNXB.Width = 93;
+            this.EmailNXB.Width = 97;
             // 
             // ThongTinKhac
             // 
             this.ThongTinKhac.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.ThongTinKhac.HeaderText = "Thông Tin Khác";
+            this.ThongTinKhac.MinimumWidth = 6;
             this.ThongTinKhac.Name = "ThongTinKhac";
             this.ThongTinKhac.ReadOnly = true;
-            this.ThongTinKhac.Width = 129;
+            this.ThongTinKhac.Width = 133;
+            // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(908, 343);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(96, 39);
+            this.xuatexcel.TabIndex = 17;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
             // 
             // FormNXB
             // 
@@ -426,5 +448,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn SoDienThoaiNXB;
         private System.Windows.Forms.DataGridViewTextBoxColumn EmailNXB;
         private System.Windows.Forms.DataGridViewTextBoxColumn ThongTinKhac;
+        private System.Windows.Forms.Button xuatexcel;
     }
 }

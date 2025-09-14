@@ -41,15 +41,13 @@ namespace THUCTAP_NHOM5
                             return;
                         }
                     }
-
                     // Thêm tài khoản mới
                     string lenhThem = "INSERT INTO DangNhap (TaiKhoan, MatKhau) VALUES (@tk, @mk)";
-                    using (SqlCommand cmdThem = new SqlCommand(lenhThem, KetNoi))
+                    using (SqlCommand cmdThem = new SqlCommand(lenhThem, KetNoi))// lenhthem, ketnoi duoc tao truc tiep khong phai tao thu cong nua
                     {
                         cmdThem.Parameters.AddWithValue("@tk", taiKhoan);
                         cmdThem.Parameters.AddWithValue("@mk", matKhau);
                         cmdThem.ExecuteNonQuery();
-
                         MessageBox.Show("Đăng ký tài khoản thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         this.Close(); // Nếu muốn quay lại form đăng nhập
                     }

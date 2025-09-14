@@ -64,6 +64,7 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
+            this.xuatexcel = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewQS)).BeginInit();
@@ -98,6 +99,7 @@
             this.tableLayoutPanel1.Controls.Add(this.label10, 3, 3);
             this.tableLayoutPanel1.Controls.Add(this.label11, 3, 4);
             this.tableLayoutPanel1.Controls.Add(this.label12, 3, 0);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 9);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
@@ -391,6 +393,7 @@
             this.dataGridViewQS.Location = new System.Drawing.Point(3, 458);
             this.dataGridViewQS.Name = "dataGridViewQS";
             this.dataGridViewQS.ReadOnly = true;
+            this.dataGridViewQS.RowHeadersWidth = 51;
             this.dataGridViewQS.RowTemplate.Height = 24;
             this.dataGridViewQS.Size = new System.Drawing.Size(1032, 173);
             this.dataGridViewQS.TabIndex = 18;
@@ -400,73 +403,82 @@
             // 
             this.MaSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaSach.HeaderText = "Mã Sách";
+            this.MaSach.MinimumWidth = 6;
             this.MaSach.Name = "MaSach";
             this.MaSach.ReadOnly = true;
-            this.MaSach.Width = 111;
+            this.MaSach.Width = 115;
             // 
             // TenSach
             // 
             this.TenSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TenSach.HeaderText = "Tên Sách";
+            this.TenSach.MinimumWidth = 6;
             this.TenSach.Name = "TenSach";
             this.TenSach.ReadOnly = true;
-            this.TenSach.Width = 115;
+            this.TenSach.Width = 119;
             // 
             // TenTacGia
             // 
             this.TenTacGia.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TenTacGia.HeaderText = "Tên Tác Giả";
+            this.TenTacGia.MinimumWidth = 6;
             this.TenTacGia.Name = "TenTacGia";
             this.TenTacGia.ReadOnly = true;
-            this.TenTacGia.Width = 142;
+            this.TenTacGia.Width = 146;
             // 
             // MaNXB
             // 
             this.MaNXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaNXB.HeaderText = "Mã Nhà Xuất Bản";
+            this.MaNXB.MinimumWidth = 6;
             this.MaNXB.Name = "MaNXB";
             this.MaNXB.ReadOnly = true;
-            this.MaNXB.Width = 159;
+            this.MaNXB.Width = 163;
             // 
             // MaLoaiSach
             // 
             this.MaLoaiSach.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaLoaiSach.HeaderText = "Mã Loại Sách";
+            this.MaLoaiSach.MinimumWidth = 6;
             this.MaLoaiSach.Name = "MaLoaiSach";
             this.MaLoaiSach.ReadOnly = true;
-            this.MaLoaiSach.Width = 156;
+            this.MaLoaiSach.Width = 160;
             // 
             // NamXB
             // 
             this.NamXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NamXB.HeaderText = "Năm Xuất Bản";
+            this.NamXB.MinimumWidth = 6;
             this.NamXB.Name = "NamXB";
             this.NamXB.ReadOnly = true;
-            this.NamXB.Width = 130;
+            this.NamXB.Width = 134;
             // 
             // LanXB
             // 
             this.LanXB.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.LanXB.HeaderText = "Lần Xuất Bản";
+            this.LanXB.MinimumWidth = 6;
             this.LanXB.Name = "LanXB";
             this.LanXB.ReadOnly = true;
-            this.LanXB.Width = 158;
+            this.LanXB.Width = 162;
             // 
             // SoLuong
             // 
             this.SoLuong.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SoLuong.HeaderText = "Số Lượng";
+            this.SoLuong.MinimumWidth = 6;
             this.SoLuong.Name = "SoLuong";
             this.SoLuong.ReadOnly = true;
-            this.SoLuong.Width = 120;
+            this.SoLuong.Width = 124;
             // 
             // NoiDungTT
             // 
             this.NoiDungTT.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NoiDungTT.HeaderText = "Nội Dung Tóm Tắt";
+            this.NoiDungTT.MinimumWidth = 6;
             this.NoiDungTT.Name = "NoiDungTT";
             this.NoiDungTT.ReadOnly = true;
-            this.NoiDungTT.Width = 169;
+            this.NoiDungTT.Width = 173;
             // 
             // label10
             // 
@@ -503,6 +515,18 @@
             this.label12.TabIndex = 21;
             this.label12.Text = "NOTE";
             this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(935, 413);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(100, 39);
+            this.xuatexcel.TabIndex = 22;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
             // 
             // FormQuyenSach
             // 
@@ -559,5 +583,6 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Button xuatexcel;
     }
 }

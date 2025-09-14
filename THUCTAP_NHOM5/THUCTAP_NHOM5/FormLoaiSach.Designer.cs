@@ -49,6 +49,7 @@
             this.ViTriKe = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayTao = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrangThai = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.xuatexcel = new System.Windows.Forms.Button();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewLS)).BeginInit();
@@ -241,6 +242,7 @@
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 2, 5);
             this.tableLayoutPanel1.Controls.Add(this.dataGridViewLS, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.label1, 2, 0);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 5);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
@@ -327,6 +329,18 @@
             this.TrangThai.ReadOnly = true;
             this.TrangThai.Width = 145;
             // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(1023, 243);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(109, 39);
+            this.xuatexcel.TabIndex = 13;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
+            // 
             // FormLoaiSach
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -336,7 +350,7 @@
             this.Name = "FormLoaiSach";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.Text = "loaiSach";
+            this.Text = "sach";
             this.Load += new System.EventHandler(this.FormLoaiSach_Load);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
@@ -369,5 +383,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn ViTriKe;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayTao;
         private System.Windows.Forms.DataGridViewTextBoxColumn TrangThai;
+        private System.Windows.Forms.Button xuatexcel;
     }
 }

@@ -2,7 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-
+using Excel = Microsoft.Office.Interop.Excel; // Thêm thư viện Excel Interop
 namespace THUCTAP_NHOM5
 {
     public partial class FormChiTietPhieuPhat : Form
@@ -52,6 +52,7 @@ namespace THUCTAP_NHOM5
             dataGridViewPM.Columns.Add("SoPhieuMuon", "Số Phiếu Mượn");
             dataGridViewPM.Columns.Add("TenSach", "Tên Sách");
             dataGridViewPM.Columns.Add("HanTra", "Hạn Trả");
+            
             KetNoi = new SqlConnection(Nguon);
             Lenh = @"
                 SELECT ChiTietPhieuMuon.MaChiTietPhieuMuon, ChiTietPhieuMuon.SoPhieuMuon, ChiTietPhieuMuon.MaSach, ChiTietPhieuMuon.HanTra,
@@ -68,7 +69,7 @@ namespace THUCTAP_NHOM5
                 Doc = ThucHien.ExecuteReader();
                 while (Doc.Read())
                 {
-                    dataGridViewPM.Rows.Add(Doc[0], Doc[1], Doc["TenSach"], Doc[3]);
+                    dataGridViewPM.Rows.Add(Doc[0], Doc[1], Doc["TenSach"],Doc["HanTra"]);
                 }
                 Doc.Close();
             }
@@ -288,6 +289,67 @@ namespace THUCTAP_NHOM5
             if (result == DialogResult.Yes)
             {
                 this.Close();
+            }
+        }
+
+        private void xuatexcel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Excel.Application excelApp = new Excel.Application();
+                excelApp.Visible = true;
+                Excel.Workbook workbook = excelApp.Workbooks.Add(Type.Missing);
+                Excel._Worksheet worksheet = workbook.ActiveSheet;
+                worksheet.Name = "PhieuMuon";
+
+                // ==== Tiêu đề ====
+                Excel.Range titleRange = worksheet.Range["A1", "D1"]; 
+                titleRange.Merge();
+                titleRange.Value = "DANH SÁCH PHIẾU MƯỢN";
+                titleRange.Font.Size = 16;
+                titleRange.Font.Bold = true;
+                titleRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+
+                // ==== Xuất header ====
+                for (int i = 0; i < dataGridViewPM.Columns.Count; i++)
+                {
+                    worksheet.Cells[2, i + 1] = dataGridViewPM.Columns[i].HeaderText;
+                }
+
+                // Định dạng header
+                Excel.Range headerRange = worksheet.Range[
+                    worksheet.Cells[2, 1],
+                    worksheet.Cells[2, dataGridViewPM.Columns.Count]
+                ];
+                headerRange.Font.Bold = true;
+                headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.LightGray);
+                headerRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+
+                // ==== Xuất dữ liệu ====
+                for (int i = 0; i < dataGridViewPM.Rows.Count; i++)
+                {
+                    for (int j = 0; j < dataGridViewPM.Columns.Count; j++)
+                    {
+                        worksheet.Cells[i + 3, j + 1] = dataGridViewPM.Rows[i].Cells[j].Value?.ToString();
+                    }
+                }
+
+                // ==== Kẻ ô toàn bảng ====
+                Excel.Range usedRange = worksheet.Range[
+                    worksheet.Cells[2, 1],
+                    worksheet.Cells[dataGridViewPM.Rows.Count + 2, dataGridViewPM.Columns.Count]
+                ];
+                usedRange.Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
+                usedRange.Borders.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.Black);
+
+                // ==== Căn đều cột ====
+                usedRange.Columns.AutoFit();
+
+                MessageBox.Show("Xuất Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message);
             }
         }
     }

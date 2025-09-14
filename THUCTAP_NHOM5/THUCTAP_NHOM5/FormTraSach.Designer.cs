@@ -42,7 +42,6 @@
             this.cbMaSach = new System.Windows.Forms.ComboBox();
             this.cbMaNV = new System.Windows.Forms.ComboBox();
             this.txtNgayTra = new System.Windows.Forms.TextBox();
-            this.txtSoPhieuMuon = new System.Windows.Forms.TextBox();
             this.dataGridViewTS = new System.Windows.Forms.DataGridView();
             this.MaTraSach = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MaSach = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -51,6 +50,8 @@
             this.SoPhieuMuon = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
+            this.xuatexcel = new System.Windows.Forms.Button();
+            this.cbSPM = new System.Windows.Forms.ComboBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewTS)).BeginInit();
@@ -72,10 +73,11 @@
             this.tableLayoutPanel1.Controls.Add(this.cbMaSach, 2, 1);
             this.tableLayoutPanel1.Controls.Add(this.cbMaNV, 2, 2);
             this.tableLayoutPanel1.Controls.Add(this.txtNgayTra, 2, 3);
-            this.tableLayoutPanel1.Controls.Add(this.txtSoPhieuMuon, 2, 4);
             this.tableLayoutPanel1.Controls.Add(this.dataGridViewTS, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.label6, 3, 1);
             this.tableLayoutPanel1.Controls.Add(this.label7, 3, 2);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 5);
+            this.tableLayoutPanel1.Controls.Add(this.cbSPM, 2, 4);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -192,6 +194,7 @@
             this.Sua.TabIndex = 1;
             this.Sua.Text = "Sửa";
             this.Sua.UseVisualStyleBackColor = true;
+            this.Sua.Click += new System.EventHandler(this.Sua_Click);
             // 
             // Xoa
             // 
@@ -203,6 +206,7 @@
             this.Xoa.TabIndex = 2;
             this.Xoa.Text = "Xoá";
             this.Xoa.UseVisualStyleBackColor = true;
+            this.Xoa.Click += new System.EventHandler(this.Xoa_Click);
             // 
             // Thoat
             // 
@@ -247,15 +251,6 @@
             this.txtNgayTra.Name = "txtNgayTra";
             this.txtNgayTra.Size = new System.Drawing.Size(555, 39);
             this.txtNgayTra.TabIndex = 8;
-            // 
-            // txtSoPhieuMuon
-            // 
-            this.txtSoPhieuMuon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtSoPhieuMuon.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSoPhieuMuon.Location = new System.Drawing.Point(282, 198);
-            this.txtSoPhieuMuon.Name = "txtSoPhieuMuon";
-            this.txtSoPhieuMuon.Size = new System.Drawing.Size(555, 39);
-            this.txtSoPhieuMuon.TabIndex = 9;
             // 
             // dataGridViewTS
             // 
@@ -332,7 +327,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(89, 45);
             this.label6.TabIndex = 11;
-            this.label6.Text = "label6";
+            this.label6.Text = "ID";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label7
@@ -344,8 +339,30 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(89, 45);
             this.label7.TabIndex = 12;
-            this.label7.Text = "label7";
+            this.label7.Text = "ID";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(843, 243);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(89, 39);
+            this.xuatexcel.TabIndex = 13;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
+            // 
+            // cbSPM
+            // 
+            this.cbSPM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cbSPM.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbSPM.FormattingEnabled = true;
+            this.cbSPM.Location = new System.Drawing.Point(282, 198);
+            this.cbSPM.Name = "cbSPM";
+            this.cbSPM.Size = new System.Drawing.Size(555, 34);
+            this.cbSPM.TabIndex = 14;
             // 
             // cbtrasach
             // 
@@ -380,7 +397,6 @@
         private System.Windows.Forms.ComboBox cbMaSach;
         private System.Windows.Forms.ComboBox cbMaNV;
         private System.Windows.Forms.TextBox txtNgayTra;
-        private System.Windows.Forms.TextBox txtSoPhieuMuon;
         private System.Windows.Forms.DataGridView dataGridViewTS;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
@@ -389,5 +405,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn MaNV;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayTra;
         private System.Windows.Forms.DataGridViewTextBoxColumn SoPhieuMuon;
+        private System.Windows.Forms.Button xuatexcel;
+        private System.Windows.Forms.ComboBox cbSPM;
     }
 }

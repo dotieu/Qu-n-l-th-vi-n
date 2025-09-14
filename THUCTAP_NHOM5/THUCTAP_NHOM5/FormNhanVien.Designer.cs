@@ -61,6 +61,7 @@
             this.ChucVuNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrangThaiNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayVaoLam = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.xuatexcel = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNV)).BeginInit();
@@ -92,6 +93,7 @@
             this.tableLayoutPanel1.Controls.Add(this.txtNgayVaoLam, 2, 8);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 2, 9);
             this.tableLayoutPanel1.Controls.Add(this.dataGridViewNV, 0, 10);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 9);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
@@ -379,6 +381,7 @@
             this.dataGridViewNV.Location = new System.Drawing.Point(3, 458);
             this.dataGridViewNV.Name = "dataGridViewNV";
             this.dataGridViewNV.ReadOnly = true;
+            this.dataGridViewNV.RowHeadersWidth = 51;
             this.dataGridViewNV.RowTemplate.Height = 24;
             this.dataGridViewNV.Size = new System.Drawing.Size(894, 135);
             this.dataGridViewNV.TabIndex = 18;
@@ -388,73 +391,94 @@
             // 
             this.MaNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaNV.HeaderText = "Mã Nhân Viên";
+            this.MaNV.MinimumWidth = 6;
             this.MaNV.Name = "MaNV";
             this.MaNV.ReadOnly = true;
-            this.MaNV.Width = 177;
+            this.MaNV.Width = 181;
             // 
             // HoTenNV
             // 
             this.HoTenNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.HoTenNV.HeaderText = "Họ Tên";
+            this.HoTenNV.MinimumWidth = 6;
             this.HoTenNV.Name = "HoTenNV";
             this.HoTenNV.ReadOnly = true;
-            this.HoTenNV.Width = 109;
+            this.HoTenNV.Width = 113;
             // 
             // NgaySinhNV
             // 
             this.NgaySinhNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NgaySinhNV.HeaderText = "Ngày Sinh";
+            this.NgaySinhNV.MinimumWidth = 6;
             this.NgaySinhNV.Name = "NgaySinhNV";
             this.NgaySinhNV.ReadOnly = true;
-            this.NgaySinhNV.Width = 136;
+            this.NgaySinhNV.Width = 140;
             // 
             // GioiTinhNV
             // 
             this.GioiTinhNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.GioiTinhNV.HeaderText = "Giới Tính";
+            this.GioiTinhNV.MinimumWidth = 6;
             this.GioiTinhNV.Name = "GioiTinhNV";
             this.GioiTinhNV.ReadOnly = true;
-            this.GioiTinhNV.Width = 129;
+            this.GioiTinhNV.Width = 133;
             // 
             // SDTNV
             // 
             this.SDTNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SDTNV.HeaderText = "Số Điện Thoại";
+            this.SDTNV.MinimumWidth = 6;
             this.SDTNV.Name = "SDTNV";
             this.SDTNV.ReadOnly = true;
-            this.SDTNV.Width = 174;
+            this.SDTNV.Width = 178;
             // 
             // EmailNV
             // 
             this.EmailNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.EmailNV.HeaderText = "Email";
+            this.EmailNV.MinimumWidth = 6;
             this.EmailNV.Name = "EmailNV";
             this.EmailNV.ReadOnly = true;
-            this.EmailNV.Width = 93;
+            this.EmailNV.Width = 97;
             // 
             // ChucVuNV
             // 
             this.ChucVuNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.ChucVuNV.HeaderText = "Chức Vụ";
+            this.ChucVuNV.MinimumWidth = 6;
             this.ChucVuNV.Name = "ChucVuNV";
             this.ChucVuNV.ReadOnly = true;
-            this.ChucVuNV.Width = 123;
+            this.ChucVuNV.Width = 127;
             // 
             // TrangThaiNV
             // 
             this.TrangThaiNV.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TrangThaiNV.HeaderText = "Trạng Thái";
+            this.TrangThaiNV.MinimumWidth = 6;
             this.TrangThaiNV.Name = "TrangThaiNV";
             this.TrangThaiNV.ReadOnly = true;
-            this.TrangThaiNV.Width = 141;
+            this.TrangThaiNV.Width = 145;
             // 
             // NgayVaoLam
             // 
             this.NgayVaoLam.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NgayVaoLam.HeaderText = "Ngày Vào Làm";
+            this.NgayVaoLam.MinimumWidth = 6;
             this.NgayVaoLam.Name = "NgayVaoLam";
             this.NgayVaoLam.ReadOnly = true;
-            this.NgayVaoLam.Width = 183;
+            this.NgayVaoLam.Width = 187;
+            // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(813, 413);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(84, 39);
+            this.xuatexcel.TabIndex = 19;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
             // 
             // FormNhanVien
             // 
@@ -509,5 +533,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn ChucVuNV;
         private System.Windows.Forms.DataGridViewTextBoxColumn TrangThaiNV;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayVaoLam;
+        private System.Windows.Forms.Button xuatexcel;
     }
 }

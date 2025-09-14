@@ -2,7 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-
+using Excel = Microsoft.Office.Interop.Excel; // Thêm thư viện Excel Interop
 namespace THUCTAP_NHOM5
 {
     public partial class FormPhat : Form
@@ -13,10 +13,6 @@ namespace THUCTAP_NHOM5
         }
 
         string Nguon = @"Data Source=DESKTOP-Q39RSO5\TIEU;Initial Catalog=ChuongTrinh;Integrated Security=True";
-        string Lenh = "";
-        SqlConnection KetNoi;
-        SqlCommand ThucHien;
-        SqlDataReader Doc;
         int ID1_MaDG;
         int ID_MaSach;
 
@@ -25,31 +21,30 @@ namespace THUCTAP_NHOM5
             cbMaLS.DropDownStyle = ComboBoxStyle.DropDownList;
             cbMaDG.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            KetNoi = new SqlConnection(Nguon);
-            KetNoi.Open();
-
-            // Truy vấn loại sách
-            Lenh = @"SELECT TenSach
-                        FROM     QuyenSach";
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-            Doc = ThucHien.ExecuteReader();
-            while (Doc.Read())
+            // Load Sách
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand("SELECT TenSach FROM QuyenSach", conn))
             {
-                cbMaLS.Items.Add(Doc[0].ToString());
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                        cbMaLS.Items.Add(reader[0].ToString());
+                }
             }
-            Doc.Close();
 
-            // Truy vấn độc giả
-            Lenh = @"SELECT TenDG FROM DocGia";
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-            Doc = ThucHien.ExecuteReader();
-            while (Doc.Read())
+            // Load Độc giả
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand("SELECT TenDG FROM DocGia", conn))
             {
-                cbMaDG.Items.Add(Doc[0].ToString());
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                        cbMaDG.Items.Add(reader[0].ToString());
+                }
             }
-            Doc.Close();
 
-            KetNoi.Close();
             HienThi();
         }
 
@@ -57,7 +52,6 @@ namespace THUCTAP_NHOM5
         {
             dataGridViewP.Rows.Clear();
             dataGridViewP.Columns.Clear();
-
             dataGridViewP.Columns.Add("MaPhat", "Mã Phiếu Phạt");
             dataGridViewP.Columns.Add("TenDG", "Tên Độc Giả");
             dataGridViewP.Columns.Add("TenSach", "Tên Sách");
@@ -66,144 +60,90 @@ namespace THUCTAP_NHOM5
             dataGridViewP.Columns.Add("NgayPhat", "Ngày Phạt");
             dataGridViewP.Columns.Add("TrangThai", "Trạng Thái");
 
-            KetNoi = new SqlConnection(Nguon);
-            Lenh = @"
-                SELECT Phat.MaPhat, DocGia.TenDG, QuyenSach.TenSach, Phat.LiDoPhat, Phat.SoTienPhat, Phat.NgayPhat, Phat.TrangThai
+            string query = @"
+                SELECT Phat.MaPhat, DocGia.TenDG, QuyenSach.TenSach, 
+                       Phat.LiDoPhat, Phat.SoTienPhat, Phat.NgayPhat, Phat.TrangThai
                 FROM Phat
                 INNER JOIN DocGia ON Phat.MaDG = DocGia.MaDG
                 INNER JOIN QuyenSach ON Phat.MaSach = QuyenSach.MaSach";
 
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-
-            try
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                KetNoi.Open();
-                Doc = ThucHien.ExecuteReader();
-                while (Doc.Read())
+                try
                 {
-                    dataGridViewP.Rows.Add(Doc[0], Doc[1], Doc[2], Doc[3], Doc[4], Doc[5], Doc[6]);
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            dataGridViewP.Rows.Add(reader[0], reader[1], reader[2], reader[3],
+                                                   reader[4], reader[5], reader[6]);
+                        }
+                    }
                 }
-                Doc.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi hiển thị phiếu phạt: " + ex.Message);
-            }
-            finally
-            {
-                KetNoi.Close();
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi hiển thị phiếu phạt: " + ex.Message);
+                }
             }
         }
 
         private void Them_Click_1(object sender, EventArgs e)
         {
-            KetNoi = new SqlConnection(Nguon);
-            Lenh = @"INSERT INTO Phat
-                     (MaDG, MaSach, LiDoPhat, SoTienPhat, NgayPhat, TrangThai)
-                     VALUES (@MaDG, @MaSach, @LiDoPhat, @SoTienPhat, @NgayPhat, @TrangThai)";
-            ThucHien = new SqlCommand(Lenh, KetNoi);
+            string query = @"INSERT INTO Phat (MaDG, MaSach, LiDoPhat, SoTienPhat, NgayPhat, TrangThai)
+                             VALUES (@MaDG, @MaSach, @LiDoPhat, @SoTienPhat, @NgayPhat, @TrangThai)";
 
-            ThucHien.Parameters.Add("@MaDG", SqlDbType.Int).Value = ID1_MaDG;
-            ThucHien.Parameters.Add("@MaSach", SqlDbType.Int).Value = ID_MaSach;
-            ThucHien.Parameters.Add("@LiDoPhat", SqlDbType.NVarChar).Value = txtLiDoPhat.Text;
-            ThucHien.Parameters.Add("@SoTienPhat", SqlDbType.NVarChar).Value = txtSoTienPhat.Text;
-            ThucHien.Parameters.Add("@NgayPhat", SqlDbType.NVarChar).Value = txtNgayPhat.Text;
-            ThucHien.Parameters.Add("@TrangThai", SqlDbType.NVarChar).Value = txtTrangThai.Text;
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@MaDG", SqlDbType.Int).Value = ID1_MaDG;
+                cmd.Parameters.Add("@MaSach", SqlDbType.Int).Value = ID_MaSach;
+                cmd.Parameters.Add("@LiDoPhat", SqlDbType.NVarChar).Value = txtLiDoPhat.Text;
+                cmd.Parameters.Add("@SoTienPhat", SqlDbType.NVarChar).Value = txtSoTienPhat.Text;
+                cmd.Parameters.Add("@NgayPhat", SqlDbType.NVarChar).Value = txtNgayPhat.Text;
+                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar).Value = txtTrangThai.Text;
 
-            KetNoi.Open();
-            ThucHien.ExecuteNonQuery();
-            KetNoi.Close();
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
 
             HienThi();
-        }
-
-        private void cbMaDG_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-            string Lenh = @"SELECT MaDG FROM DocGia WHERE TenDG = @Ten";
-            KetNoi = new SqlConnection(Nguon);
-            SqlCommand ThucHien = new SqlCommand(Lenh, KetNoi);
-            ThucHien.Parameters.Add("@Ten", SqlDbType.NVarChar).Value = cbMaDG.Text;
-
-            KetNoi.Open();
-            SqlDataReader Doc = ThucHien.ExecuteReader();
-            if (Doc.Read())
-            {
-                label8.Text = "ID Mã ĐG: " + Doc[0].ToString();
-                ID1_MaDG = (int)Doc[0];
-            }
-            Doc.Close();
-            KetNoi.Close();
-        }
-
-        private void cbMaLS_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-
-            string Lenh = @"SELECT MaSach FROM QuyenSach WHERE TenSach = @Ten";
-            KetNoi = new SqlConnection(Nguon);
-            SqlCommand ThucHien = new SqlCommand(Lenh, KetNoi);
-            ThucHien.Parameters.Add("@Ten", SqlDbType.NVarChar).Value = cbMaLS.Text;
-
-            KetNoi.Open();
-            SqlDataReader Doc = ThucHien.ExecuteReader();
-            if (Doc.Read())
-            {
-                label9.Text = "ID Mã Sách: " + Doc[0].ToString();
-                ID_MaSach = (int)Doc[0];
-            }
-            Doc.Close();
-            KetNoi.Close();
-
         }
 
         private void Sua_Click(object sender, EventArgs e)
         {
-            KetNoi = new SqlConnection(Nguon);
-            Lenh = @"UPDATE Phat
-SET MaDG = @MaDG, MaSach = @MaSach, LiDoPhat = @LiDoPhat, SoTienPhat = @SoTienPhat, NgayPhat = @NgayPhat, TrangThai = @TrangThai
-WHERE MaPhat = @MaPhat";
+            if (dataGridViewP.CurrentRow == null) return;
 
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-
-            ThucHien.Parameters.AddWithValue("@MaDG", ID1_MaDG);
-            ThucHien.Parameters.AddWithValue("@MaSach", ID_MaSach);
-            ThucHien.Parameters.AddWithValue("@LiDoPhat", txtLiDoPhat.Text);
-            ThucHien.Parameters.AddWithValue("@SoTienPhat", txtSoTienPhat.Text);
-            ThucHien.Parameters.AddWithValue("@NgayPhat", txtNgayPhat.Text);
-            ThucHien.Parameters.AddWithValue("@TrangThai", txtTrangThai.Text);
-
-            // Lấy MaPhat từ dòng đang chọn
             string maPhat = dataGridViewP.CurrentRow.Cells[0].Value.ToString();
-            ThucHien.Parameters.AddWithValue("@MaPhat", maPhat);
+            string query = @"UPDATE Phat SET 
+                                MaDG=@MaDG, MaSach=@MaSach, LiDoPhat=@LiDoPhat, 
+                                SoTienPhat=@SoTienPhat, NgayPhat=@NgayPhat, TrangThai=@TrangThai 
+                             WHERE MaPhat=@MaPhat";
 
-            try
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                KetNoi.Open();
-                ThucHien.ExecuteNonQuery();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi cập nhật phiếu phạt: " + ex.Message);
-            }
-            finally
-            {
-                KetNoi.Close();
+                cmd.Parameters.AddWithValue("@MaDG", ID1_MaDG);
+                cmd.Parameters.AddWithValue("@MaSach", ID_MaSach);
+                cmd.Parameters.AddWithValue("@LiDoPhat", txtLiDoPhat.Text);
+                cmd.Parameters.AddWithValue("@SoTienPhat", txtSoTienPhat.Text);
+                cmd.Parameters.AddWithValue("@NgayPhat", txtNgayPhat.Text);
+                cmd.Parameters.AddWithValue("@TrangThai", txtTrangThai.Text);
+                cmd.Parameters.AddWithValue("@MaPhat", maPhat);
+
+                try
+                {
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi cập nhật phiếu phạt: " + ex.Message);
+                }
             }
 
             HienThi();
-        }
-
-        private void dataGridViewP_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0 && dataGridViewP.Rows[e.RowIndex].Cells[0].Value != null)
-            {
-                txtLiDoPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[3].Value.ToString();
-                txtSoTienPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[4].Value.ToString();
-                txtNgayPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[5].Value.ToString();
-                txtTrangThai.Text = dataGridViewP.Rows[e.RowIndex].Cells[6].Value.ToString();
-
-                cbMaDG.Text = dataGridViewP.Rows[e.RowIndex].Cells[1].Value.ToString();
-                cbMaLS.Text = dataGridViewP.Rows[e.RowIndex].Cells[2].Value.ToString();
-            }
         }
 
         private void Xoa_Click(object sender, EventArgs e)
@@ -215,39 +155,155 @@ WHERE MaPhat = @MaPhat";
             }
 
             string maPhat = dataGridViewP.CurrentRow.Cells[0].Value.ToString();
+            string query = "DELETE FROM Phat WHERE MaPhat=@MaPhat";
 
-            KetNoi = new SqlConnection(Nguon);
-            Lenh = @"DELETE FROM Phat WHERE MaPhat = @MaPhat";
-            ThucHien = new SqlCommand(Lenh, KetNoi);
-            ThucHien.Parameters.AddWithValue("@MaPhat", maPhat);
-
-            try
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                KetNoi.Open();
-                ThucHien.ExecuteNonQuery();
-                MessageBox.Show("Xóa phiếu phạt thành công!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi xóa phiếu phạt: " + ex.Message);
-            }
-            finally
-            {
-                KetNoi.Close();
+                cmd.Parameters.AddWithValue("@MaPhat", maPhat);
+                try
+                {
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Xóa phiếu phạt thành công!");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi xóa phiếu phạt: " + ex.Message);
+                }
             }
 
             HienThi();
         }
 
-        private void Thoat_Click(object sender, EventArgs e)
+        private void cbMaDG_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Bạn có chắc muốn thoát?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result == DialogResult.Yes)
+            string query = "SELECT MaDG FROM DocGia WHERE TenDG=@Ten";
+
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                this.Close();
+                cmd.Parameters.Add("@Ten", SqlDbType.NVarChar).Value = cbMaDG.Text;
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        label8.Text = "ID Mã ĐG: " + reader[0].ToString();
+                        ID1_MaDG = (int)reader[0];
+                    }
+                }
             }
         }
 
+        private void cbMaLS_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            string query = "SELECT MaSach FROM QuyenSach WHERE TenSach=@Ten";
 
+            using (SqlConnection conn = new SqlConnection(Nguon))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@Ten", SqlDbType.NVarChar).Value = cbMaLS.Text;
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        label9.Text = "ID Mã Sách: " + reader[0].ToString();
+                        ID_MaSach = (int)reader[0];
+                    }
+                }
+            }
+        }
+
+        private void dataGridViewP_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dataGridViewP.Rows[e.RowIndex].Cells[0].Value != null)
+            {
+                txtLiDoPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[3].Value.ToString();
+                txtSoTienPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[4].Value.ToString();
+                txtNgayPhat.Text = dataGridViewP.Rows[e.RowIndex].Cells[5].Value.ToString();
+                txtTrangThai.Text = dataGridViewP.Rows[e.RowIndex].Cells[6].Value.ToString();
+                cbMaDG.Text = dataGridViewP.Rows[e.RowIndex].Cells[1].Value.ToString();
+                cbMaLS.Text = dataGridViewP.Rows[e.RowIndex].Cells[2].Value.ToString();
+            }
+        }
+
+        private void Thoat_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Bạn có chắc muốn thoát?",
+                                                  "Xác nhận",
+                                                  MessageBoxButtons.YesNo,
+                                                  MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+                this.Close();
+        }
+
+        private void xuatexcel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Excel.Application excelApp = new Excel.Application();
+                excelApp.Visible = true;
+                Excel.Workbook workbook = excelApp.Workbooks.Add(Type.Missing);
+                Excel._Worksheet worksheet = workbook.ActiveSheet;
+                worksheet.Name = "Phat";
+
+                // ==== Tiêu đề ====
+                Excel.Range titleRange = worksheet.Range["A1", "G1"]; 
+                titleRange.Merge();
+                titleRange.Value = "DANH SÁCH PHẠT";
+                titleRange.Font.Size = 16;
+                titleRange.Font.Bold = true;
+                titleRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+
+                // ==== Xuất header ====
+                for (int i = 0; i < dataGridViewP.Columns.Count; i++)
+                {
+                    worksheet.Cells[2, i + 1] = dataGridViewP.Columns[i].HeaderText;
+                }
+
+                // Định dạng header
+                Excel.Range headerRange = worksheet.Range[
+                    worksheet.Cells[2, 1],
+                    worksheet.Cells[2, dataGridViewP.Columns.Count]
+                ];
+                headerRange.Font.Bold = true;
+                headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.LightGray);
+                headerRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+
+                // ==== Xuất dữ liệu ====
+                for (int i = 0; i < dataGridViewP.Rows.Count; i++)
+                {
+                    for (int j = 0; j < dataGridViewP.Columns.Count; j++)
+                    {
+                        worksheet.Cells[i + 3, j + 1] = dataGridViewP.Rows[i].Cells[j].Value?.ToString();
+                    }
+                }
+
+                // ==== Kẻ ô toàn bảng ====
+                Excel.Range usedRange = worksheet.Range[
+                    worksheet.Cells[2, 1],
+                    worksheet.Cells[dataGridViewP.Rows.Count + 2, dataGridViewP.Columns.Count]
+                ];
+                usedRange.Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
+                usedRange.Borders.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.Black);
+
+                // ==== Căn đều cột ====
+                usedRange.Columns.AutoFit();
+
+                MessageBox.Show("Xuất Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message);
+            }
+            finally
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+
+        }
     }
 }

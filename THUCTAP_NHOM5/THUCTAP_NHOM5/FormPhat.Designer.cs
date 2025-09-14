@@ -57,6 +57,7 @@
             this.TrangThai = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
+            this.xuatexcel = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewP)).BeginInit();
@@ -86,6 +87,7 @@
             this.tableLayoutPanel1.Controls.Add(this.dataGridViewP, 0, 8);
             this.tableLayoutPanel1.Controls.Add(this.label8, 3, 1);
             this.tableLayoutPanel1.Controls.Add(this.label9, 3, 2);
+            this.tableLayoutPanel1.Controls.Add(this.xuatexcel, 3, 7);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
@@ -333,6 +335,7 @@
             this.dataGridViewP.Location = new System.Drawing.Point(3, 378);
             this.dataGridViewP.Name = "dataGridViewP";
             this.dataGridViewP.ReadOnly = true;
+            this.dataGridViewP.RowHeadersWidth = 51;
             this.dataGridViewP.RowTemplate.Height = 24;
             this.dataGridViewP.Size = new System.Drawing.Size(1098, 278);
             this.dataGridViewP.TabIndex = 14;
@@ -342,57 +345,64 @@
             // 
             this.MaPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaPhat.HeaderText = "Mã Phạt";
+            this.MaPhat.MinimumWidth = 6;
             this.MaPhat.Name = "MaPhat";
             this.MaPhat.ReadOnly = true;
-            this.MaPhat.Width = 134;
+            this.MaPhat.Width = 138;
             // 
             // MaDG
             // 
             this.MaDG.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaDG.HeaderText = "Mã ĐG";
+            this.MaDG.MinimumWidth = 6;
             this.MaDG.Name = "MaDG";
             this.MaDG.ReadOnly = true;
-            this.MaDG.Width = 123;
+            this.MaDG.Width = 127;
             // 
             // MaLS
             // 
             this.MaLS.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.MaLS.HeaderText = "Mã LS";
+            this.MaLS.MinimumWidth = 6;
             this.MaLS.Name = "MaLS";
             this.MaLS.ReadOnly = true;
-            this.MaLS.Width = 116;
+            this.MaLS.Width = 120;
             // 
             // LiDoPhat
             // 
             this.LiDoPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.LiDoPhat.HeaderText = "Lí Do Phạt";
+            this.LiDoPhat.MinimumWidth = 6;
             this.LiDoPhat.Name = "LiDoPhat";
             this.LiDoPhat.ReadOnly = true;
-            this.LiDoPhat.Width = 162;
+            this.LiDoPhat.Width = 166;
             // 
             // SoTienPhat
             // 
             this.SoTienPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.SoTienPhat.HeaderText = "Số Tiền Phạt";
+            this.SoTienPhat.MinimumWidth = 6;
             this.SoTienPhat.Name = "SoTienPhat";
             this.SoTienPhat.ReadOnly = true;
-            this.SoTienPhat.Width = 182;
+            this.SoTienPhat.Width = 186;
             // 
             // NgayPhat
             // 
             this.NgayPhat.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.NgayPhat.HeaderText = "Ngày Phạt";
+            this.NgayPhat.MinimumWidth = 6;
             this.NgayPhat.Name = "NgayPhat";
             this.NgayPhat.ReadOnly = true;
-            this.NgayPhat.Width = 155;
+            this.NgayPhat.Width = 159;
             // 
             // TrangThai
             // 
             this.TrangThai.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.TrangThai.HeaderText = "Trạng Thái";
+            this.TrangThai.MinimumWidth = 6;
             this.TrangThai.Name = "TrangThai";
             this.TrangThai.ReadOnly = true;
-            this.TrangThai.Width = 159;
+            this.TrangThai.Width = 163;
             // 
             // label8
             // 
@@ -415,6 +425,18 @@
             this.label9.TabIndex = 16;
             this.label9.Text = "ID";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // xuatexcel
+            // 
+            this.xuatexcel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.xuatexcel.Font = new System.Drawing.Font("Times New Roman", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.xuatexcel.Location = new System.Drawing.Point(996, 333);
+            this.xuatexcel.Name = "xuatexcel";
+            this.xuatexcel.Size = new System.Drawing.Size(105, 39);
+            this.xuatexcel.TabIndex = 17;
+            this.xuatexcel.Text = "Xuất Excel";
+            this.xuatexcel.UseVisualStyleBackColor = true;
+            this.xuatexcel.Click += new System.EventHandler(this.xuatexcel_Click);
             // 
             // FormPhat
             // 
@@ -464,6 +486,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn TrangThai;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
-
+        private System.Windows.Forms.Button xuatexcel;
     }
 }
